@@ -1,0 +1,66 @@
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (5 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type        atmBoundaryLayerInletVelocity;
+        flowDir     (1 0 0);
+        zDir        (0 0 1);
+        Uref        5;
+        Zref        10;
+        z0          uniform 0.1;
+ d           uniform 0;        
+zGround     uniform 0;
+        value       uniform (5 0 0);
+    }
+
+    outlet
+    {
+        type        inletOutlet;
+        inletValue  uniform (5 0 0);
+        value       uniform (5 0 0);
+    }
+
+    side1
+    {
+        type        slip;
+    }
+
+    side2
+    {
+        type        slip;
+    }
+
+    top
+    {
+        type        slip;
+    }
+
+    bottom
+    {
+        type        noSlip;
+    }
+
+    buildings
+    {
+        type        noSlip;
+    }
+
+    terrain
+    {
+        type        noSlip;
+    }
+}
